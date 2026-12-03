@@ -1,6 +1,6 @@
 # NOW: <project name>
 
-The quick read. One screen: what this project is for, the rules that always apply, and the next three steps. Read this first; open the longer notes only for the part your work touches.
+The quick read: a one-screen summary of README.md (goal, this project's own rules, the top three Road Map items). Read this first; open the README and notes only for the part your work touches.
 
 Updated: <date>
 
@@ -10,14 +10,15 @@ Updated: <date>
 
 ## Rules
 
-<The standing rules only: decisions every change must respect. At most about seven, one line each. No history, no reasons longer than a clause; the reasons live in the longer notes.>
+<This project's own standing rules, one line each, at most about seven. No history, no reasons longer than a clause; the reasons live in the README and notes.>
 
+- The README Rules apply: Road Map first and Completed last, name the next step, pull requests, testing last.
 - <rule>
 - <rule>
 
 ## Next up (at most three)
 
-<Only the next three steps, in order. When one is done: delete it here, mark it done in the longer notes, and move the next step up from there. Finished work never stays in this file.>
+<The top three unticked items of the README's Road Map (Next), in order, with anything Pending that blocks them. Whenever the top of the Road Map changes, update this list. Finished work never stays in this file.>
 
 1. <step, with its finish line>
 2. <step>
@@ -25,7 +26,8 @@ Updated: <date>
 
 ## Where the rest lives
 
-- <NOTES.md / roadmap.md>: full history, every decision with its reason, the whole checklist.
+- README.md: the full rules, the whole Road Map, everything Completed, References.
+- <NOTES.md>: how things are built, every decision with its reason.
 - <other file>: <what it holds>.
 
 <!-- Keeping it short:

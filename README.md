@@ -35,7 +35,7 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 **What's already open** (25 Nov 2026). Ticking a project lists its open pull requests and issues under the project chips (Art Assets too when art is involved), straight from GitHub's public API: one check per repo per visit, within GitHub's 60-an-hour limit for pages that aren't signed in. Open pull requests also go into the ticket's **Before you start**, telling Claude to branch from one if the work builds on it, and the ticket flags them so you can merge first.
 
-**Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md`: the goal, the standing rules and **at most three** next steps, on one screen. Tickets send Claude there first and to the long notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. When a step is done Claude deletes it from `NOW.md`, marks it done in the long notes and moves the next one up; a new lasting rule gets one line in `NOW.md` and its detail in the long notes. If a repo has no `NOW.md` yet, the ticket asks Claude to write one first from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
+**Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md` beside its README: the goal, the project's own rules and the **top three** Road Map items, on one screen. Tickets send Claude there first and to the README and notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. The README stays the full record; whenever the top of its Road Map changes, `NOW.md`'s Next up is updated to match, never more than three. If a repo has no `NOW.md` yet, or it no longer matches the README, the ticket asks Claude to write it from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
 
 Every ticket ends with **Before you start**. It names the project notes Claude should read first, tells Claude when to ask questions, and limits the change to the job size the form worked out (quick / normal / thorough).
 
@@ -61,6 +61,7 @@ Claude follows these on every task in this project.
 9. **Testing is always last.** Every task ends with a check (open it, run it, look at it), and the Road Map always ends with Testing. Say what was checked and how.
 10. **The notes are the memory.** Claude keeps no memory between sessions: lasting decisions go in NOTES.md (or this README), so nothing is worked out twice.
 11. **New version, new stamp.** When code changes, change the version stamp, so browsers and installed apps fetch the new copy.
+12. **NOW.md is the quick read.** One screen: the goal, this project's own rules and the top three Road Map items. Read it first; update its Next up whenever the top of the Road Map changes.
 
 ### README template
 Every project follows [README-TEMPLATE.md](README-TEMPLATE.md): Overview (Goals, Rules, Wishlist, Files), Road Map (Pending, Next, Testing last), Completed, References. Tickets made here tell Claude to build a new project's README from it, and to fit an existing project's README to it before starting work.
@@ -74,7 +75,9 @@ Projects that are wanted but are not a priority for this one.
 | --- | --- |
 | `index.html` | the whole page (no build step) |
 | `README-TEMPLATE.md` | the README every project follows |
-| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, docs to read first, areas, kinds of content. Edit it to add a project. |
+| `NOW.md` | this project's quick read: goal, rules, the top three Road Map items |
+| `NOW-TEMPLATE.md` | the shape of a quick read, for any project |
+| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, quick read (`quick`), longer docs, areas, kinds of content. Edit it to add a project. |
 
 Drafts are kept in your browser only.
 
@@ -92,6 +95,7 @@ New tasks go here before work starts (Rule 1).
 ## Completed
 
 ### December 2026
+- [x] 2 Dec 2026: Quick read, `NOW.md` (NOW-TEMPLATE.md), fitted to the README template as its one-screen summary and Rule 12. Tickets send Claude to `NOW.md` first and to the README and notes only as needed; `NOW.md` written for this repo and, by pull request, for euclid, Planting-Guide, Art-Assets, Free-Data-Library and Muscle_Anatomy_Trainer. Checked: tickets for an existing and a new project show the new lines; no page errors.
 - [x] 2 Dec 2026: README template (README-TEMPLATE.md), distilled from the Euclid game: Overview with Goals, Rules, Wishlist and Files; Road Map with Pending and Testing last; Completed; References. Rules: Road Map first and Completed last, always name the next step, accuracy not opinion, research with experts, cite every reference (a References tab in every tool), pull requests with .md and .html, Pending means outside help, ask when it saves rework, testing last, notes are the memory, a new stamp for new code. Tickets now tell Claude to build a new project's README from the template and to fit an existing one to it first, and that the README Rules apply. This README was fitted to it. Checked: the form's tickets for an existing project and a new project show the new lines; no page errors.
 
 ## References
