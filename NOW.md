@@ -20,11 +20,11 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 ## Next up (at most three)
 
-The top of README.md's Road Map. Pending: turning on GitHub Pages, if it isn't on yet, needs the owner.
+The top of README.md's Road Map (five stages: foundations, sturdier forms, tools for repetitive tasks, common problems, finish). Pending: GitHub Pages, and merging PR #12 before the five `NOW.md` pull requests, both need the owner.
 
-1. References tab: a tab in the form listing every source (README Rule 5).
-2. Install as an app: manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
-3. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
+1. A test script for the form (`tools/check-form.py`): every request kind, bundles, art and new projects; no page errors; each ticket saved to `tests/tickets/` so wording changes show as diffs.
+2. Tickets too long for a GitHub link: measure the "Open as GitHub issue" link and fall back to copy and paste past about 8,000 characters.
+3. Common problems, part 1: the guide tab becomes one card per problem already met (can't push, two sessions on one branch, stacked pull requests, usage limit mid-task, out-of-date copy, old version still showing, repo moved).
 
 ## Where the rest lives
 
