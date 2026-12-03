@@ -4,7 +4,7 @@
 
 A form that turns a request for any of fenw1ck's projects into a clear, structured brief for Claude. Clear briefs mean fewer clarifying questions, less re-reading and smaller jobs, so each request uses less API.
 
-**Live site:** https://fenw1ck.github.io/Claude-API-Optimization/ (once Pages is on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+**Live site:** https://fenw1ck.github.io/Claude-API-Optimization/ (GitHub Pages, from `main`, `/ (root)`).
 
 ## Overview
 
@@ -34,6 +34,8 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 **Bundles: one task, several tickets** (25 Nov 2026). Under the main request, **This project needs art** adds a *New art* card (what it is, where it will be seen, look notes, states, done when; it checks the research library as you type) and becomes **Add more art**; **And another thing** adds any other kind of request (kind, one sentence, details, done when). Each card is its own ticket that shares everything else on the form: projects, area, job size, sources, things to leave alone, notes to read. The copy box then holds the whole bundle: the shared context once, then *Ticket 1 of n*, *Ticket 2 of n*… with an instruction to do them in order, one at a time. **Open as GitHub issue** opens the bundle as one issue; under the ticket, each part also has its own issue link (art parts open in Art Assets), with a line naming the other tickets in the bundle. Parts are saved in the draft; with no parts the ticket is exactly as before.
 
 **What's already open** (25 Nov 2026). Ticking a project lists its open pull requests and issues under the project chips (Art Assets too when art is involved), straight from GitHub's public API: one check per repo per visit, within GitHub's 60-an-hour limit for pages that aren't signed in. Open pull requests also go into the ticket's **Before you start**, telling Claude to branch from one if the work builds on it, and the ticket flags them so you can merge first.
+
+**References tab** (2 Dec 2026). The **References** tab lists every outside source the form relies on, what it is used for and its link, matching References below (Rule 5). The version stamp is shown at its foot.
 
 **Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md` beside its README: the goal, the project's own rules and the **top three** Road Map items, on one screen. Tickets send Claude there first and to the README and notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. The README stays the full record; whenever the top of its Road Map changes, `NOW.md`'s Next up is updated to match, never more than three. If a repo has no `NOW.md` yet, or it no longer matches the README, the ticket asks Claude to write it from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
 
@@ -85,21 +87,32 @@ Drafts are kept in your browser only.
 New tasks go here before work starts (Rule 1).
 
 ### Pending
-- [ ] Turn on GitHub Pages if it is not on yet (Settings → Pages → Deploy from a branch → `main`, `/ (root)`): needs the owner.
+- None.
 
 ### Next
-- [ ] **References tab**: a tab in the form listing every source (Rule 5).
 - [ ] **Install as an app**: Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
 - [ ] **Testing** (always last): every field and both ticket kinds checked on a computer and a simulated phone; then **Ready for Testing**.
 
 ## Completed
 
 ### December 2026
+- [x] 2 Dec 2026: **References tab** (`#references`): every outside source the form relies on, what it is used for and its link, the same list as References below (Rule 5). References grew from two sources to ten, each link checked. The page now has a version stamp (`<meta name="version">`, shown on the References tab), changed with every code change (Rule 11). Tabs now also open from a link to a heading inside them (for example `#cant-push` opens *Getting the work back*). Checked: each tab opens from its link and from the address bar, the form returns on *Request Builder*, the table stacks on a phone-width screen, no page errors.
+- [x] 2 Dec 2026: GitHub Pages turned on by the owner (Deploy from a branch, `main`, `/ (root)`), so the live site publishes on every merge.
 - [x] 2 Dec 2026: Quick read, `NOW.md` (NOW-TEMPLATE.md), fitted to the README template as its one-screen summary and Rule 12. Tickets send Claude to `NOW.md` first and to the README and notes only as needed; `NOW.md` written for this repo and, by pull request, for euclid, Planting-Guide, Art-Assets, Free-Data-Library and Muscle_Anatomy_Trainer. Checked: tickets for an existing and a new project show the new lines; no page errors.
 - [x] 2 Dec 2026: README template (README-TEMPLATE.md), distilled from the Euclid game: Overview with Goals, Rules, Wishlist and Files; Road Map with Pending and Testing last; Completed; References. Rules: Road Map first and Completed last, always name the next step, accuracy not opinion, research with experts, cite every reference (a References tab in every tool), pull requests with .md and .html, Pending means outside help, ask when it saves rework, testing last, notes are the memory, a new stamp for new code. Tickets now tell Claude to build a new project's README from the template and to fit an existing one to it first, and that the README Rules apply. This README was fitted to it. Checked: the form's tickets for an existing project and a new project show the new lines; no page errors.
 
 ## References
+The same list is on the form's **References** tab (`#references`, Rule 5); change both together.
+
 | Source | What it is used for | Link |
 |---|---|---|
-| GitHub REST API (public, unauthenticated) | Listing a project's open pull requests and issues | https://docs.github.com/en/rest |
-| Art Assets library | The art research and drawing programs the art card loads | https://fenw1ck.github.io/Art-Assets/ |
+| GitHub Docs: REST API endpoints for issues | Listing a project's open pull requests and issues (one call per repo: the API counts every pull request as an issue) | https://docs.github.com/en/rest/issues/issues |
+| GitHub Docs: Rate limits for the REST API | The 60-an-hour limit for pages that aren't signed in, so the form checks each repo once per visit | https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api |
+| GitHub Docs: Creating an issue (from a URL query) | **Open as GitHub issue**, with the title and ticket filled in | https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue |
+| GitHub Docs: Configuring a publishing source for GitHub Pages | The Pages steps in *Getting the work back* and the live site | https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site |
+| Claude help: GitHub integration | Connecting Claude to GitHub, in *Getting the work back* | https://claude.com/docs/connectors/github |
+| MDN: Clipboard write() method | The **Copy image** button for attached screenshots | https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/write |
+| Art Assets library | The art research and drawing programs the art card loads (`core.js`, `plants.js`, `containers.js`, `research/index.json`) | https://fenw1ck.github.io/Art-Assets/ |
+| Art Asset Builder (archived) | The old art form whose questions the art card took over | https://fenw1ck.github.io/Art-Assets/builder-archive.html |
+| Google Fonts: Sora | Headings | https://fonts.google.com/specimen/Sora |
+| Google Fonts: Figtree | Body text | https://fonts.google.com/specimen/Figtree |
