@@ -17,14 +17,14 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 - Art is always built and saved in Art Assets, then copied into other projects.
 - Drafts and remembered answers stay in the visitor's browser.
 - Ticket wording is short and plain, written as instructions to Claude.
+- Every outside source goes in README.md's References and on the form's References tab together; every code change bumps the version stamp (`<meta name="version">`).
 
 ## Next up (at most three)
 
 The top of README.md's Road Map. Pending: none.
 
-1. References tab: a tab in the form listing every source (README Rule 5).
-2. Install as an app: manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
-3. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
+1. Install as an app: manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
+2. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
 
 ## Where the rest lives
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2026-12-02.1">
 <title>Request Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -73,6 +74,9 @@ a{color:var(--teal2)}
 .files{list-style:none;margin:8px 0 0;padding:0}.files li{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}.files img{width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.files .fi{font-size:26px}
 .tabs{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:4px}.tabs a{color:#cfe3e0;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;display:inline-flex;align-items:center}.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .guide{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}.guide h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.guide h3{font-size:20px;margin:26px 0 8px}.lead{max-width:70ch;color:var(--sub);font-size:17px}
+.reftable{border-collapse:collapse;width:100%;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.reftable th,.reftable td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}.reftable th{background:var(--soft);font-weight:600}.reftable tr:last-child td{border-bottom:0}.reftable a{overflow-wrap:anywhere}
+@media(max-width:520px){.tabs{gap:2px;padding:0 8px}.tabs a{padding:8px 10px;font-size:14px;text-align:center}}
+@media(max-width:700px){.reftable thead{display:none}.reftable tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.reftable td{display:block;border:0;padding:4px 14px}}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.gcard h3{margin:0 0 6px;font-size:18px}.gcard p{margin:6px 0}
 .steps2 li,.mistakes li{margin:8px 0;max-width:80ch}code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
 .why details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
@@ -83,7 +87,7 @@ a{color:var(--teal2)}
 <header><div class="top">
  <div><h1>Request Builder</h1><p>Turn a request for any of your projects into a clear brief for Claude. A clear brief means fewer questions, less re-reading and a smaller job, so each request uses less of your API budget.</p></div>
  <ol class="steps" aria-label="How it works"><li><b>1</b>Fill in the order</li><li><b>2</b>Fix what the ticket flags</li><li><b>3</b>Copy it or open a GitHub issue</li></ol>
-</div><nav class="tabs" aria-label="Pages"><a href="#">Request Builder</a><a href="#guide">Getting the work back</a></nav></header>
+</div><nav class="tabs" aria-label="Pages"><a href="#">Request Builder</a><a href="#guide">Getting the work back</a><a href="#references">References</a></nav></header>
 <main><div class="grid">
 <form id="f" autocomplete="off">
  <div class="q"><h3><span class="n">1</span> Which projects? <span class="req">required</span></h3>
@@ -176,6 +180,26 @@ a{color:var(--teal2)}
  </ol>
  <p class="note">A pull request opened this way still needs you to merge it (see Common mistakes). Claude can't merge it, or turn on Pages, for you.</p>
  <p class="note">Sources: Claude help, <a href="https://claude.com/docs/connectors/github">GitHub integration</a>; GitHub Docs, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">configuring a publishing source for GitHub Pages</a>.</p>
+</section>
+<section class="guide" id="references" hidden>
+ <h2>References</h2>
+ <p class="lead">Every outside source this form relies on: what it is used for and where to read it. The same list is in the README’s References section.</p>
+ <table class="reftable">
+  <thead><tr><th scope="col">Source</th><th scope="col">What it is used for</th><th scope="col">Link</th></tr></thead>
+  <tbody>
+   <tr><td>GitHub Docs: REST API endpoints for issues</td><td>Listing a project’s open pull requests and issues under the project chips and in the ticket’s <i>Before you start</i> (one call per repo: the API counts every pull request as an issue)</td><td><a href="https://docs.github.com/en/rest/issues/issues" target="_blank" rel="noopener">docs.github.com/en/rest/issues/issues</a></td></tr>
+   <tr><td>GitHub Docs: Rate limits for the REST API</td><td>The 60-an-hour limit for pages that aren’t signed in, so the form checks each repo once per visit</td><td><a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api" target="_blank" rel="noopener">docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api</a></td></tr>
+   <tr><td>GitHub Docs: Creating an issue (from a URL query)</td><td><b>Open as GitHub issue</b>, which opens a new issue with the title and ticket already filled in</td><td><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noopener">docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue</a></td></tr>
+   <tr><td>GitHub Docs: Configuring a publishing source for GitHub Pages</td><td>The Pages steps in <i>Getting the work back</i> and the live site</td><td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</a></td></tr>
+   <tr><td>Claude help: GitHub integration</td><td>Connecting Claude to GitHub, in <i>Getting the work back</i></td><td><a href="https://claude.com/docs/connectors/github" target="_blank" rel="noopener">claude.com/docs/connectors/github</a></td></tr>
+   <tr><td>MDN: Clipboard write() method</td><td>The <b>Copy image</b> button for attached screenshots</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/write" target="_blank" rel="noopener">developer.mozilla.org/en-US/docs/Web/API/Clipboard/write</a></td></tr>
+   <tr><td>Art Assets library</td><td>The art research and drawing programs the art card loads (<code>core.js</code>, <code>plants.js</code>, <code>containers.js</code>, <code>research/index.json</code>)</td><td><a href="https://fenw1ck.github.io/Art-Assets/" target="_blank" rel="noopener">fenw1ck.github.io/Art-Assets/</a></td></tr>
+   <tr><td>Art Asset Builder (archived)</td><td>The old art form whose questions the art card took over</td><td><a href="https://fenw1ck.github.io/Art-Assets/builder-archive.html" target="_blank" rel="noopener">fenw1ck.github.io/Art-Assets/builder-archive.html</a></td></tr>
+   <tr><td>Google Fonts: Sora</td><td>Headings</td><td><a href="https://fonts.google.com/specimen/Sora" target="_blank" rel="noopener">fonts.google.com/specimen/Sora</a></td></tr>
+   <tr><td>Google Fonts: Figtree</td><td>Body text</td><td><a href="https://fonts.google.com/specimen/Figtree" target="_blank" rel="noopener">fonts.google.com/specimen/Figtree</a></td></tr>
+  </tbody>
+ </table>
+ <p class="note">Sources you list under <b>Sources to treat as expert</b> go into your own tickets, not here. Version <span id="ver"></span>.</p>
 </section>
 <section class="why"><details><summary>Why these fields save API usage</summary><ul>
  <li><b>One sentence and a type</b> tell Claude what is being asked straight away, so no turn is spent on clarifying questions. Every extra turn re-reads the whole conversation.</li>
@@ -488,7 +512,10 @@ function outSave(){OUT.where=$('o-where').value;OUT.remember=$('o-remember').che
 function outLoad(d){let o=null;try{o=JSON.parse(localStorage.getItem('rb-output')||'null')}catch(e){}if(o)OUT=Object.assign(OUT,o);else if(d&&d.out)OUT=Object.assign(OUT,d.out);renderOut()}
 function outLines(L){if(!OUT.how&&!OUT.formats.length&&!OUT.where.trim())return;L.push('## How to give the work back');if(OUT.how)L.push(`- ${DELIVER[OUT.how][2]}`);if(OUT.formats.length)L.push(`- Formats I can use: ${OUT.formats.join(', ')}.`);if(OUT.where.trim())L.push(`- Where it goes: ${OUT.where.trim()}`);if(OUT.remember)L.push('- This is my standing preference for every project unless a ticket says otherwise.');L.push('')}
 $('o-where').addEventListener('input',()=>{outSave();update()});$('o-remember').addEventListener('change',()=>{outSave();update()});
-function showTab(){const g=location.hash==='#guide';$('guide').hidden=!g;document.querySelector('main').hidden=g;document.querySelector('.why').hidden=g;document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#guide')===g?'page':'false'))}
+/* tabs (2 Dec 2026): #guide and #references are pages; a hash naming an element inside one (e.g. #cant-push) opens that page. */
+const PAGES=['guide','references'];
+function showTab(){const h=decodeURIComponent(location.hash.slice(1));let t=null;try{t=h&&!h.includes('=')?document.getElementById(h):null}catch(e){}const sec=t&&t.closest('#'+PAGES.join(',#'));const pg=sec?sec.id:'';PAGES.forEach(p=>$(p).hidden=p!==pg);document.querySelector('main').hidden=!!pg;document.querySelector('.why').hidden=!!pg;document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')===(pg?'#'+pg:'#')?'page':'false'));if(t&&t!==sec)t.scrollIntoView()}
+$('ver').textContent=document.querySelector('meta[name=version]').content;
 addEventListener('hashchange',showTab);showTab();
 function start(list){PROJECTS=list;started=true;const d=load();outLoad(d);improveFromURL();renderProjects();renderTypes();renderEffort();renderArea();if(d.area)$('area').value=d.area;renderDetails();renderParts();update()}
 fetch('projects.json').then(r=>r.json()).then(start).catch(()=>start([]));
