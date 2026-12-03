@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-03.2">
+<meta name="version" content="2026-12-03.3">
 <title>Request Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -499,7 +499,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#copy,#issue,#partlin
 let FILES=[];
 /* (3 Dec 2026) the report relay: a Cloudflare Worker (relay/worker.js; setup in README "Report relay") that files the
    ticket as a GitHub issue, with the first picture, for someone without a GitHub account. Empty until it is set up. */
-const RELAY='';
+const RELAY='https://lively-unit-062b.sarah-haley-christian.workers.dev';
 async function relayPic(){const f=FILES.find(x=>x.type&&x.type.startsWith('image/'));if(!f)return'';
  try{const bm=await createImageBitmap(f.file),k=Math.min(1,1400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}catch(e){return''}}
 async function relaySend(){const p=P(),txt=ticket(),b=$('relay'),m=$('relaymsg');if(!RELAY||!p||!p.repo)return;b.disabled=true;m.hidden=false;m.textContent='Sending…';
