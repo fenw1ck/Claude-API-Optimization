@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-02.1">
+<meta name="version" content="2026-12-03.1">
 <title>Request Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -455,7 +455,19 @@ function engineFromURL(){const q=new URLSearchParams(location.search),id=q.get('
  vals.featurewant=`(Say what should change.)\n\nNow (engine.js ENGINE.${id}): ${q.get('what')||''}\nCurrent settings:\n${q.get('params')||''}`;
  if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');history.replaceState(null,'',location.pathname);
  setTimeout(()=>{const a=[...$('area').options].find(o=>/engine/i.test(o.value));if(a){$('area').value=a.value;update()}},0);return true}
-function improveFromURL(){if(engineFromURL())return;const q=new URLSearchParams(location.search),id=q.get('improve');if(!id)return;const title=q.get('title')||id;const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):''; /* from the Art Assets library's Edit: the picture rides in the hash */
+/* (3 Dec 2026) from a game's report-a-problem button (Euclid: game/bugreport.js): ?bug=<project>&what=&info=&from= and the
+   screen picture in the hash (#img=data:...). Fills a "Something is broken" ticket for that project. */
+function bugFromURL(){const q=new URLSearchParams(location.search),id=q.get('bug');if(!id)return false;const what=(q.get('what')||'').trim(),info=q.get('info')||'',L={};
+ for(const ln of info.split('\n')){const m=ln.match(/^([A-Z][\w' ]+): (.*)$/);if(m&&!(m[1]in L))L[m[1]]=m[2]}
+ const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):'';
+ if(img.startsWith('data:image/'))fetch(img).then(r=>r.blob()).then(b=>addFiles([new File([b],'screen.jpg',{type:b.type})])).catch(()=>{});
+ if(PROJECTS.some(p=>p.id===id))projs=[id];type='bug';
+ const where=[L['Lock'],L['Open'],L['Room']&&'room '+L['Room'],L['Menu tab']&&'menu: '+L['Menu tab'],L['Screen in game']&&'screen: '+L['Screen in game']].filter(Boolean).join('; ');
+ $('summary').value=('Problem report: '+(what?what.split(/[.!?\n]/)[0]:(L['Lock']||L['Open']||L['Screen in game']||'from the game'))).slice(0,90);
+ vals.bugsteps='Reported with the game\'s report button (picture attached).\n'+info;vals.bugwhere=where;vals.bugactual=what||'(Not described: see the picture and the details.)';
+ vals.bugexpected='(Not given by the reporter.)';vals.bugdevice=[L['Device'],L['Screen']].filter(Boolean).join('; ');
+ if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');history.replaceState(null,'',location.pathname);renderProjects();renderTypes();renderArea();renderDetails();return true}
+function improveFromURL(){if(bugFromURL())return;if(engineFromURL())return;const q=new URLSearchParams(location.search),id=q.get('improve');if(!id)return;const title=q.get('title')||id;const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):''; /* from the Art Assets library's Edit: the picture rides in the hash */
  if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');if(img.startsWith('data:image/'))fetch(img).then(r=>r.blob()).then(b=>addFiles([new File([b],id.replace(/[^\w-]/g,'_')+'.png',{type:b.type})])).catch(()=>{});
  if(!projs.includes(ART))projs.push(ART);type='content';vals.contentkind=ARTKIND;vals.contentitem=title;$('summary').value=`Improve the ${title} art`;A.research='gaps';
  A.entry=q.get('entry')||'';A.parent=q.get('parent')||'';A.card=q.get('branch')||q.get('tags')?{branch:q.get('branch')||'',tags:q.get('tags')||'',drawn:q.get('drawn')||''}:null;
