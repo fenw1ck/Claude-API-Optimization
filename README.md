@@ -32,6 +32,8 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 **What's already open** (25 Nov 2026). Ticking a project lists its open pull requests and issues under the project chips (Art Assets too when art is involved), straight from GitHub's public API: one check per repo per visit, within GitHub's 60-an-hour limit for pages that aren't signed in. Open pull requests also go into the ticket's **Before you start**, telling Claude to branch from one if the work builds on it, and the ticket flags them so you can merge first.
 
+**Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md`: the goal, the standing rules and **at most three** next steps, on one screen. Tickets send Claude there first and to the long notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. When a step is done Claude deletes it from `NOW.md`, marks it done in the long notes and moves the next one up; a new lasting rule gets one line in `NOW.md` and its detail in the long notes. If a repo has no `NOW.md` yet, the ticket asks Claude to write one first from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
+
 Every ticket ends with **Before you start**. It names the project notes Claude should read first, tells Claude when to ask questions, and limits the change to the job size the form worked out (quick / normal / thorough).
 
 **Questions (27 Nov 2026): ask when it saves rework.** The old line "Ask at most one question, and only if you are blocked" is gone. Every ticket now tells Claude to ask whenever an answer would save rework: before building something costly to redo (a map, an image, a layout, a look), when the request can be read more than one way, or when it needs permission (such as pushing to a repo). Questions come together at the start (for a bundle, for all its tickets), with choices where possible. Claude shouldn't ask what the notes, the code or a sensible default already answer, and if no one replies it takes the likeliest reading, says which, and carries on. Reason: a question up front costs far less than rebuilding a map or picture several times.
@@ -47,6 +49,8 @@ Every ticket ends with **Before you start**. It names the project notes Claude s
 | File | Purpose |
 | --- | --- |
 | `index.html` | the whole page (no build step) |
-| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, docs to read first, areas, kinds of content. Edit it to add a project. |
+| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, quick read (`quick`), longer docs, areas, kinds of content. Edit it to add a project. |
+| `NOW.md` | this project's quick read: goal, rules, next three steps |
+| `NOW-TEMPLATE.md` | the shape of a quick read, for any project |
 
 Drafts are kept in your browser only.
