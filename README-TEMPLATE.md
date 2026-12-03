@@ -25,6 +25,7 @@ Claude follows these on every task in this project.
 9. **Testing is always last.** Every task ends with a check (open it, run it, look at it), and the Road Map always ends with Testing. Say what was checked and how.
 10. **The notes are the memory.** Claude keeps no memory between sessions: lasting decisions go in NOTES.md (or this README), so nothing is worked out twice.
 11. **New version, new stamp.** When code changes, change the version stamp, so browsers and installed apps fetch the new copy.
+12. **NOW.md is the quick read.** One screen: the goal, this project's own rules and the top three Road Map items. Read it first; update its Next up whenever the top of the Road Map changes.
 
 ### Wishlist
 Projects that are wanted but are not a priority for this one.
@@ -35,6 +36,7 @@ Projects that are wanted but are not a priority for this one.
 |---|---|
 | `index.html` | The tool |
 | `README.md` | This file: overview, rules, road map, completed, references |
+| `NOW.md` | The quick read: goal, rules, the top three Road Map items |
 | `NOTES.md` | Decisions and how things are built |
 
 ## Road Map
