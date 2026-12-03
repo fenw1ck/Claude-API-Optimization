@@ -1,11 +1,14 @@
 # Request Builder (Claude API optimization)
 
+**Status:** In progress
+
 A form that turns a request for any of fenw1ck's projects into a clear, structured brief for Claude. Clear briefs mean fewer clarifying questions, less re-reading and smaller jobs, so each request uses less API.
 
 **Live site:** https://fenw1ck.github.io/Claude-API-Optimization/ (once Pages is on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
 
-## How it works
+## Overview
 
+### How it works
 1. **Fill in the order.**
    - Required: the project or projects (tick every one the work touches), the kind of request (something broken, a feature, new content, research, a question) and a one-sentence summary.
    - Each kind then asks for its own details: steps to reproduce, "done when", the source to follow, how deep to research.
@@ -44,13 +47,55 @@ Every ticket ends with **Before you start**. It names the project notes Claude s
 
 **Sources to treat as expert** (optional, every request) lists the books, sites or files Claude should trust over a web search; they go into the ticket under their own heading.
 
-## Files
+### Rules
+Claude follows these on every task in this project.
 
+1. **The Road Map comes first.** Step one of any task is writing it into the Road Map below, before any work starts. The last step is ticking it, moving it to Completed with the date (newest first) and taking it off the Road Map.
+2. **Always say what's next.** At the end of every piece of work, and as the last thing said whenever we work on this project, name the next step of the Road Map: the next unticked items from the top, about one session's worth.
+3. **Accuracy, not opinion.** State what the sources and the tests show. Where a judgement can't be avoided, say it is one and give the reason. Never fill a gap from memory: look it up or ask.
+4. **Research with experts.** Before building anything that rests on facts (a subject, a standard, a method), find who the experts are and what they say: primary texts, standards bodies, peer-reviewed work, recognised practitioners. Prefer the sources listed under References; add any new expert source there.
+5. **Cite every reference.** Every outside fact, quote, image, data set or method is listed under References below, and the tool itself has a **References** tab that shows the same list to its users.
+6. **Delivery.** Work arrives as a **pull request on GitHub**. Documents are **Markdown (.md)**; pages and tools are **HTML (.html)**, one self-contained page where possible. Small steps: one task per pull request, stacked when one builds on another.
+7. **Pending means outside help.** A task that needs something only a person or another party can give (a real device, an account, a permission, a decision, a file) goes under **Pending**, saying exactly what is needed.
+8. **Ask when it saves rework.** Questions come together at the start, with choices where possible, when an answer would save rebuilding something. Otherwise take the likeliest reading, say which, and carry on.
+9. **Testing is always last.** Every task ends with a check (open it, run it, look at it), and the Road Map always ends with Testing. Say what was checked and how.
+10. **The notes are the memory.** Claude keeps no memory between sessions: lasting decisions go in NOTES.md (or this README), so nothing is worked out twice.
+11. **New version, new stamp.** When code changes, change the version stamp, so browsers and installed apps fetch the new copy.
+
+### README template
+Every project follows [README-TEMPLATE.md](README-TEMPLATE.md): Overview (Goals, Rules, Wishlist, Files), Road Map (Pending, Next, Testing last), Completed, References. Tickets made here tell Claude to build a new project's README from it, and to fit an existing project's README to it before starting work.
+
+### Wishlist
+Projects that are wanted but are not a priority for this one.
+- …
+
+### Files
 | File | Purpose |
 | --- | --- |
 | `index.html` | the whole page (no build step) |
-| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, quick read (`quick`), longer docs, areas, kinds of content. Edit it to add a project. |
-| `NOW.md` | this project's quick read: goal, rules, next three steps |
-| `NOW-TEMPLATE.md` | the shape of a quick read, for any project |
+| `README-TEMPLATE.md` | the README every project follows |
+| `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, docs to read first, areas, kinds of content. Edit it to add a project. |
 
 Drafts are kept in your browser only.
+
+## Road Map
+New tasks go here before work starts (Rule 1).
+
+### Pending
+- [ ] Turn on GitHub Pages if it is not on yet (Settings → Pages → Deploy from a branch → `main`, `/ (root)`): needs the owner.
+
+### Next
+- [ ] **References tab**: a tab in the form listing every source (Rule 5).
+- [ ] **Install as an app**: Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
+- [ ] **Testing** (always last): every field and both ticket kinds checked on a computer and a simulated phone; then **Ready for Testing**.
+
+## Completed
+
+### December 2026
+- [x] 2 Dec 2026: README template (README-TEMPLATE.md), distilled from the Euclid game: Overview with Goals, Rules, Wishlist and Files; Road Map with Pending and Testing last; Completed; References. Rules: Road Map first and Completed last, always name the next step, accuracy not opinion, research with experts, cite every reference (a References tab in every tool), pull requests with .md and .html, Pending means outside help, ask when it saves rework, testing last, notes are the memory, a new stamp for new code. Tickets now tell Claude to build a new project's README from the template and to fit an existing one to it first, and that the README Rules apply. This README was fitted to it. Checked: the form's tickets for an existing project and a new project show the new lines; no page errors.
+
+## References
+| Source | What it is used for | Link |
+|---|---|---|
+| GitHub REST API (public, unauthenticated) | Listing a project's open pull requests and issues | https://docs.github.com/en/rest |
+| Art Assets library | The art research and drawing programs the art card loads | https://fenw1ck.github.io/Art-Assets/ |
