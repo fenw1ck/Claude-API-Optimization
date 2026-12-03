@@ -23,7 +23,9 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 The top of README.md's Road Map. Pending: none.
 
-1. Install as an app: manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
+New tasks go above Install as an app, which waits until near the end (owner's choice, 2 Dec 2026).
+
+1. Install as an app (later): manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
 2. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
 
 ## Where the rest lives
