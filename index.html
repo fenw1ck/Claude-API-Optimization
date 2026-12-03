@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-02.1">
+<meta name="version" content="2026-12-03.3">
 <title>Request Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ a{color:var(--teal2)}
   <div class="stub"></div>
   <p class="note" style="padding:12px 20px 0;margin:0">This is what Claude receives. Edit the form, not the ticket.</p>
   <pre id="out" style="margin-top:10px"></pre>
-  <div class="btns"><button type="button" id="copy">Copy ticket</button><a class="btn ghost" id="issue" href="#" aria-disabled="true">Open as GitHub issue</a><button type="button" class="ghost" id="reset">Start over</button><span class="okmsg" id="copied" hidden>Copied</span></div>
+  <div class="btns"><button type="button" id="copy">Copy ticket</button><a class="btn ghost" id="issue" href="#" aria-disabled="true">Open as GitHub issue</a><button type="button" id="relay" hidden title="Files the ticket as a GitHub issue for you: no GitHub account needed">Send to the developer</button><button type="button" class="ghost" id="reset">Start over</button><span class="okmsg" id="copied" hidden>Copied</span></div><p class="note" id="relaymsg" hidden style="padding:0 20px"></p>
   <ul class="parts-links" id="partlinks"></ul>
  </div>
 </aside>
@@ -324,7 +324,7 @@ function update(){if(!started)return;effort=sizeOf().size; /* the engine sizes t
  $('meter').textContent=artSkip()&&artOnly()&&!need?'No ticket needed':!projs.length&&!type&&!$('summary').value?'Not started':need?`${need} to fill in`:todo?`Ready, ${todo} tip${todo>1?'s':''}`:'Ready';
  $('meter').style.background=need?'rgba(255,255,255,.14)':todo?'rgba(242,180,90,.35)':'rgba(111,207,151,.38)';
  const txt=ticket();$('out').textContent=txt;const p=P(),ready=!need&&p;$('issue').title=p&&!p.repo?'Add the repo to open an issue':'';
- const issue=$('issue');issue.textContent=p&&p.repo&&PS().length>1?`Open as GitHub issue in ${p.repo}`:'Open as GitHub issue';if(ready&&p.repo){const title=txt.split('\n')[0].replace(/^#\s*/,'');issue.href=`https://github.com/${p.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(txt.split('\n').slice(2).join('\n'))}`;issue.removeAttribute('aria-disabled');issue.style.opacity=1;issue.style.pointerEvents=''}else{issue.href='#';issue.setAttribute('aria-disabled','true');issue.style.opacity=.45;issue.style.pointerEvents='none'}
+ {const rb=$('relay');rb.hidden=!(RELAY&&p&&p.repo);rb.disabled=!(ready&&p&&p.repo);if(!rb.onclick)rb.onclick=relaySend}const issue=$('issue');issue.textContent=p&&p.repo&&PS().length>1?`Open as GitHub issue in ${p.repo}`:'Open as GitHub issue';if(ready&&p.repo){const title=txt.split('\n')[0].replace(/^#\s*/,'');issue.href=`https://github.com/${p.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(txt.split('\n').slice(2).join('\n'))}`;issue.removeAttribute('aria-disabled');issue.style.opacity=1;issue.style.pointerEvents=''}else{issue.href='#';issue.setAttribute('aria-disabled','true');issue.style.opacity=.45;issue.style.pointerEvents='none'}
  $('redirect').innerHTML='';renderLinkErr();renderKeep();renderOpen();renderArt();refreshParts();
  const pl=$('partlinks');if(PARTS.length&&ready){const artP=PROJECTS.find(q=>q.id===ART),items=[[0,P()],...PARTS.map((pt,i)=>[i+1,pt.kind==='art'&&artP?artP:P()])];pl.innerHTML='<li class="note">Or open each ticket as its own issue:</li>'+items.map(([k,q])=>{if(!q||!q.repo)return'';const tx=ticket(k),ti=tx.split('\n')[0].replace(/^#\s*/,'');return`<li><a href="https://github.com/${q.repo}/issues/new?title=${encodeURIComponent(ti)}&body=${encodeURIComponent(tx.split('\n').slice(2).join('\n'))}" target="_blank" rel="noopener">Ticket ${k+1} of ${PARTS.length+1}: ${esc(ti)}</a> <small class="note">(${esc(q.repo)})</small></li>`}).join('')}else pl.innerHTML='';
  save()}
@@ -455,7 +455,19 @@ function engineFromURL(){const q=new URLSearchParams(location.search),id=q.get('
  vals.featurewant=`(Say what should change.)\n\nNow (engine.js ENGINE.${id}): ${q.get('what')||''}\nCurrent settings:\n${q.get('params')||''}`;
  if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');history.replaceState(null,'',location.pathname);
  setTimeout(()=>{const a=[...$('area').options].find(o=>/engine/i.test(o.value));if(a){$('area').value=a.value;update()}},0);return true}
-function improveFromURL(){if(engineFromURL())return;const q=new URLSearchParams(location.search),id=q.get('improve');if(!id)return;const title=q.get('title')||id;const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):''; /* from the Art Assets library's Edit: the picture rides in the hash */
+/* (3 Dec 2026) from a game's report-a-problem button (Euclid: game/bugreport.js): ?bug=<project>&what=&info=&from= and the
+   screen picture in the hash (#img=data:...). Fills a "Something is broken" ticket for that project. */
+function bugFromURL(){const q=new URLSearchParams(location.search),id=q.get('bug');if(!id)return false;const what=(q.get('what')||'').trim(),info=q.get('info')||'',L={};
+ for(const ln of info.split('\n')){const m=ln.match(/^([A-Z][\w' ]+): (.*)$/);if(m&&!(m[1]in L))L[m[1]]=m[2]}
+ const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):'';
+ if(img.startsWith('data:image/'))fetch(img).then(r=>r.blob()).then(b=>addFiles([new File([b],'screen.jpg',{type:b.type})])).catch(()=>{});
+ if(PROJECTS.some(p=>p.id===id))projs=[id];type='bug';
+ const where=[L['Lock'],L['Open'],L['Room']&&'room '+L['Room'],L['Menu tab']&&'menu: '+L['Menu tab'],L['Screen in game']&&'screen: '+L['Screen in game']].filter(Boolean).join('; ');
+ $('summary').value=('Problem report: '+(what?what.split(/[.!?\n]/)[0]:(L['Lock']||L['Open']||L['Screen in game']||'from the game'))).slice(0,90);
+ vals.bugsteps='Reported with the game\'s report button (picture attached).\n'+info;vals.bugwhere=where;vals.bugactual=what||'(Not described: see the picture and the details.)';
+ vals.bugexpected='(Not given by the reporter.)';vals.bugdevice=[L['Device'],L['Screen']].filter(Boolean).join('; ');
+ if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');history.replaceState(null,'',location.pathname);renderProjects();renderTypes();renderArea();renderDetails();return true}
+function improveFromURL(){if(bugFromURL())return;if(engineFromURL())return;const q=new URLSearchParams(location.search),id=q.get('improve');if(!id)return;const title=q.get('title')||id;const img=location.hash.startsWith('#img=')?decodeURIComponent(location.hash.slice(5)):''; /* from the Art Assets library's Edit: the picture rides in the hash */
  if(q.get('from')&&!$('links').value.trim())$('links').value=q.get('from');if(img.startsWith('data:image/'))fetch(img).then(r=>r.blob()).then(b=>addFiles([new File([b],id.replace(/[^\w-]/g,'_')+'.png',{type:b.type})])).catch(()=>{});
  if(!projs.includes(ART))projs.push(ART);type='content';vals.contentkind=ARTKIND;vals.contentitem=title;$('summary').value=`Improve the ${title} art`;A.research='gaps';
  A.entry=q.get('entry')||'';A.parent=q.get('parent')||'';A.card=q.get('branch')||q.get('tags')?{branch:q.get('branch')||'',tags:q.get('tags')||'',drawn:q.get('drawn')||''}:null;
@@ -485,6 +497,15 @@ document.addEventListener('click',e=>{if(e.target.closest('#copy,#issue,#partlin
    text, so the files themselves go into the GitHub issue or the chat; images have a Copy button for pasting).
    Links must look like web addresses (www.example.com or https://…), or the ticket is held until they do. ---- */
 let FILES=[];
+/* (3 Dec 2026) the report relay: a Cloudflare Worker (relay/worker.js; setup in README "Report relay") that files the
+   ticket as a GitHub issue, with the first picture, for someone without a GitHub account. Empty until it is set up. */
+const RELAY='https://lively-unit-062b.sarah-haley-christian.workers.dev';
+async function relayPic(){const f=FILES.find(x=>x.type&&x.type.startsWith('image/'));if(!f)return'';
+ try{const bm=await createImageBitmap(f.file),k=Math.min(1,1400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}catch(e){return''}}
+async function relaySend(){const p=P(),txt=ticket(),b=$('relay'),m=$('relaymsg');if(!RELAY||!p||!p.repo)return;b.disabled=true;m.hidden=false;m.textContent='Sending…';
+ try{const r=await fetch(RELAY.replace(/\/$/,'')+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({repo:p.repo,title:txt.split('\n')[0].replace(/^#\s*/,''),body:txt.split('\n').slice(1).join('\n').trim(),img:await relayPic()})});
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.url){m.innerHTML=`Sent. It is issue <a href="${esc(j.url)}" target="_blank" rel="noopener">#${j.number}</a> in ${esc(p.repo)}. Thank you!`;return}
+  m.textContent='Not sent: '+(j.error||('the relay answered '+r.status))+'. You can copy the ticket instead.'}catch(e){m.textContent='Not sent: no connection to the relay. You can copy the ticket instead.'}finally{b.disabled=false}}
 const URLRE=/^(https?:\/\/)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i;
 const badLinks=()=>$('links').value.split(/\s+|,\s+|;\s*/).map(x=>x.trim().replace(/[.)]+$/,'')).filter(Boolean).filter(x=>!URLRE.test(x));
 function renderLinkErr(){const b=badLinks();$('linkerr').hidden=!b.length;$('linkerr').textContent=b.length?`${b.length>1?'These don’t':'This doesn’t'} look like a web address: ${b.join(', ')}. Use dots and no spaces, like www.example.com or https://github.com/fenw1ck/euclid.`:''}
