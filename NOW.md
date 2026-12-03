@@ -20,7 +20,7 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 ## Next up (at most three)
 
-The top of README.md's Road Map. Pending: turning on GitHub Pages, if it isn't on yet, needs the owner.
+The top of README.md's Road Map. Pending: none.
 
 1. References tab: a tab in the form listing every source (README Rule 5).
 2. Install as an app: manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.

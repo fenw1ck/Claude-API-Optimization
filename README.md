@@ -4,7 +4,7 @@
 
 A form that turns a request for any of fenw1ck's projects into a clear, structured brief for Claude. Clear briefs mean fewer clarifying questions, less re-reading and smaller jobs, so each request uses less API.
 
-**Live site:** https://fenw1ck.github.io/Claude-API-Optimization/ (once Pages is on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+**Live site:** https://fenw1ck.github.io/Claude-API-Optimization/ (GitHub Pages, from `main`, `/ (root)`).
 
 ## Overview
 
@@ -85,16 +85,17 @@ Drafts are kept in your browser only.
 New tasks go here before work starts (Rule 1).
 
 ### Pending
-- [ ] Turn on GitHub Pages if it is not on yet (Settings → Pages → Deploy from a branch → `main`, `/ (root)`): needs the owner.
+- None.
 
 ### Next
-- [ ] **References tab**: a tab in the form listing every source (Rule 5).
+- [ ] **References tab** (in progress): a tab in the form listing every source, the same list as References below (Rule 5); with a version stamp (Rule 11).
 - [ ] **Install as an app**: Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
 - [ ] **Testing** (always last): every field and both ticket kinds checked on a computer and a simulated phone; then **Ready for Testing**.
 
 ## Completed
 
 ### December 2026
+- [x] 2 Dec 2026: GitHub Pages turned on by the owner (Deploy from a branch, `main`, `/ (root)`), so the live site publishes on every merge.
 - [x] 2 Dec 2026: Quick read, `NOW.md` (NOW-TEMPLATE.md), fitted to the README template as its one-screen summary and Rule 12. Tickets send Claude to `NOW.md` first and to the README and notes only as needed; `NOW.md` written for this repo and, by pull request, for euclid, Planting-Guide, Art-Assets, Free-Data-Library and Muscle_Anatomy_Trainer. Checked: tickets for an existing and a new project show the new lines; no page errors.
 - [x] 2 Dec 2026: README template (README-TEMPLATE.md), distilled from the Euclid game: Overview with Goals, Rules, Wishlist and Files; Road Map with Pending and Testing last; Completed; References. Rules: Road Map first and Completed last, always name the next step, accuracy not opinion, research with experts, cite every reference (a References tab in every tool), pull requests with .md and .html, Pending means outside help, ask when it saves rework, testing last, notes are the memory, a new stamp for new code. Tickets now tell Claude to build a new project's README from the template and to fit an existing one to it first, and that the README Rules apply. This README was fitted to it. Checked: the form's tickets for an existing project and a new project show the new lines; no page errors.
 
