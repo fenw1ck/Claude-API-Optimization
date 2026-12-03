@@ -49,6 +49,18 @@ Every ticket ends with **Before you start**. It names the project notes Claude s
 
 **Sources to treat as expert** (optional, every request) lists the books, sites or files Claude should trust over a web search; they go into the ticket under their own heading.
 
+### Report relay
+
+`relay/worker.js` is a Cloudflare Worker that files a ticket as a GitHub issue for someone without a GitHub account (3 Dec 2026). The form's **Send to the developer** button posts the ticket and its first picture to it; it stores the picture (Cloudflare KV, kept a year), opens the issue in the project's repo with a "bug" label and the picture shown, and answers with the issue's link. The button is hidden until `const RELAY` in `index.html` holds the Worker's address. The GitHub token lives only in the Worker, can only write issues, and only on the repos in `ALLOWED_REPOS`; only pages in `ALLOWED_ORIGINS` may send; 10 reports an hour from one address.
+
+Setting it up (once, about 15 minutes):
+1. **GitHub token.** github.com > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token. Name: report relay. Expiration: up to a year. Repository access: Only select repositories: fenw1ck/euclid (and any other game that should take reports). Permissions > Repository permissions > Issues: Read and write. Nothing else. Generate, and copy the token.
+2. **Cloudflare account.** Sign up free at dash.cloudflare.com.
+3. **The Worker.** Workers & Pages > Create > Create Worker > name it `report-relay` > Deploy. Then Edit code: replace everything with `relay/worker.js` from this repo, and Deploy.
+4. **Its storage.** Workers & Pages > KV (Storage & Databases) > Create a namespace called `report-shots`. Then in the Worker: Settings > Bindings > Add > KV namespace: variable name `SHOTS`, namespace `report-shots`.
+5. **Its settings.** Worker > Settings > Variables and Secrets > Add: `GITHUB_TOKEN` as a Secret (paste the token); `ALLOWED_REPOS` = `fenw1ck/euclid`; `ALLOWED_ORIGINS` = `https://fenw1ck.github.io`; optional `LABELS` = `bug`. Deploy.
+6. **Check it.** Open the Worker's address (like `https://report-relay.<your-name>.workers.dev`): it should say "Report relay: running." Send that address to Claude, who puts it in `const RELAY` (one line) so the button appears.
+
 ### Rules
 Claude follows these on every task in this project.
 
@@ -97,6 +109,7 @@ New tasks go here before work starts (Rule 1).
 
 ### December 2026
 - [x] 3 Dec 2026: Reports from a game's report-a-problem button. `?bug=<project>&what=&info=&from=` with the screen picture in the hash (`#img=data:…`, the same hand-off as the art library's Edit) fills a "Something is broken" ticket: the project, a summary from the reporter's words, the details as steps, where (lock, room, screen), device, what happens, the picture as an attached file and the page as a link. The reporter then opens it as a GitHub issue in the project's repo. First user: Euclid's 🐞 button (fenw1ck/euclid, game/bugreport.js). Checked on a simulated iPhone 14 with a real report from the game: ticket Ready, picture attached, issue link to fenw1ck/euclid. Version 2026-12-03.1.
+- [x] 3 Dec 2026: The report relay (`relay/worker.js`, README "Report relay") and the form's **Send to the developer** button: files the ticket as a GitHub issue with a "bug" label and its picture, for testers without a GitHub account. Checked: the Worker's logic in Node with GitHub and storage stood in (issue filed with label and picture, picture served, other repos, other pages, empty titles and an 11th report in an hour refused, CORS answered); the button on a simulated iPhone 14 with the relay stood in (sends the repo, title, ticket and picture; shows the issue's link). Live once the Worker is set up and its address is in `const RELAY`. Version 2026-12-03.2.
 - [x] 2 Dec 2026: **References tab** (`#references`): every outside source the form relies on, what it is used for and its link, the same list as References below (Rule 5). References grew from two sources to ten, each link checked. The page now has a version stamp (`<meta name="version">`, shown on the References tab), changed with every code change (Rule 11). Tabs now also open from a link to a heading inside them (for example `#cant-push` opens *Getting the work back*). Checked: each tab opens from its link and from the address bar, the form returns on *Request Builder*, the table stacks on a phone-width screen, no page errors.
 - [x] 2 Dec 2026: GitHub Pages turned on by the owner (Deploy from a branch, `main`, `/ (root)`), so the live site publishes on every merge.
 - [x] 2 Dec 2026: Quick read, `NOW.md` (NOW-TEMPLATE.md), fitted to the README template as its one-screen summary and Rule 12. Tickets send Claude to `NOW.md` first and to the README and notes only as needed; `NOW.md` written for this repo and, by pull request, for euclid, Planting-Guide, Art-Assets, Free-Data-Library and Muscle_Anatomy_Trainer. Checked: tickets for an existing and a new project show the new lines; no page errors.
