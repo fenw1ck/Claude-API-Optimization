@@ -90,7 +90,7 @@ New tasks go here before work starts (Rule 1).
 - None.
 
 ### Next
-- [ ] **Install as an app**: Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
+- [ ] **Install as an app** (later, by the owner's choice on 2 Dec 2026: it stays just before Testing and new tasks go above it; nothing depends on it yet): Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
 - [ ] **Testing** (always last): every field and both ticket kinds checked on a computer and a simulated phone; then **Ready for Testing**.
 
 ## Completed
