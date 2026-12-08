@@ -2,7 +2,7 @@
 
 The quick read: a one-screen summary of README.md. Read this first; open the README only for the part your work touches.
 
-Updated: 2 Dec 2026
+Updated: 8 Dec 2026
 
 ## Goal
 
@@ -21,12 +21,13 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 ## Next up (at most three)
 
-The top of README.md's Road Map. Pending: none.
+The top of README.md's Road Map.
 
 New tasks go above Install as an app, which waits until near the end (owner's choice, 2 Dec 2026).
 
-1. Install as an app (later): manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
-2. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
+1. One scrollbar per screen; Start Over at the top and bottom of the page.
+2. Install as an app (later): manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone.
+3. Testing: every field and both ticket kinds on a computer and a simulated phone; then the status becomes Ready for Testing.
 
 ## Where the rest lives
 
