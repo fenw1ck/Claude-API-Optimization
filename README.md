@@ -99,7 +99,7 @@ Drafts are kept in your browser only.
 New tasks go here before work starts (Rule 1).
 
 ### Pending
-- None.
+- [ ] **One scrollbar per screen** (8 Dec 2026, global UX rule): the form and the ticket no longer scroll separately (today the left form must be scrolled before Start Over on the right can be reached). Start Over appears at the top and at the bottom of the page.
 
 ### Next
 - [ ] **Install as an app** (later, by the owner's choice on 2 Dec 2026: it stays just before Testing and new tasks go above it; nothing depends on it yet): Settings lets the user download the form as an app (manifest and icons, an offline copy that updates itself, an Install button, Add to Home Screen steps for iPhone).
