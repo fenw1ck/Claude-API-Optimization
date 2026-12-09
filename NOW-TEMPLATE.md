@@ -1,6 +1,6 @@
 # NOW: <project name>
 
-The quick read: a one-screen summary of README.md (goal, this project's own rules, the top three Road Map items). Read this first; open the README and notes only for the part your work touches.
+The quick read: a one-screen summary of README.md (goal, this project's own rules, the top five Road Map items). Read this first; open the README and notes only for the part your work touches.
 
 Updated: <date>
 
@@ -16,9 +16,9 @@ Updated: <date>
 - <rule>
 - <rule>
 
-## Next up (at most three)
+## Next up (at most five)
 
-<The top three unticked items of the README's Road Map (Next), in order, with anything Pending that blocks them. Whenever the top of the Road Map changes, update this list. Finished work never stays in this file.>
+<The top five unticked items of the README's Road Map (Next), in order, with anything Pending that blocks them. Whenever the top of the Road Map changes, update this list. Finished work never stays in this file.>
 
 1. <step, with its finish line>
 2. <step>
