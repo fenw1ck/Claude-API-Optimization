@@ -19,7 +19,7 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 - Ticket wording is short and plain, written as instructions to Claude.
 - Every outside source goes in README.md's References and on the form's References tab together; every code change bumps the version stamp (`<meta name="version">`).
 
-## Next up (at most three)
+## Next up (at most five)
 
 The top of README.md's Road Map.
 

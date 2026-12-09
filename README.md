@@ -37,7 +37,7 @@ A form that turns a request for any of fenw1ck's projects into a clear, structur
 
 **References tab** (2 Dec 2026). The **References** tab lists every outside source the form relies on, what it is used for and its link, matching References below (Rule 5). The version stamp is shown at its foot.
 
-**Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md` beside its README: the goal, the project's own rules and the **top three** Road Map items, on one screen. Tickets send Claude there first and to the README and notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. The README stays the full record; whenever the top of its Road Map changes, `NOW.md`'s Next up is updated to match, never more than three. If a repo has no `NOW.md` yet, or it no longer matches the README, the ticket asks Claude to write it from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
+**Quick read: NOW.md** (2 Dec 2026). Each project keeps a short `NOW.md` beside its README: the goal, the project's own rules and the **top five** Road Map items, on one screen. Tickets send Claude there first and to the README and notes (finished items, the whole checklist) only for the part the work touches, so catching up costs far less reading. The README stays the full record; whenever the top of its Road Map changes, `NOW.md`'s Next up is updated to match, never more than three. If a repo has no `NOW.md` yet, or it no longer matches the README, the ticket asks Claude to write it from [`NOW-TEMPLATE.md`](NOW-TEMPLATE.md). The file name is the `quick` field in `projects.json`.
 
 Every ticket ends with **Before you start**. It names the project notes Claude should read first, tells Claude when to ask questions, and limits the change to the job size the form worked out (quick / normal / thorough).
 
@@ -75,7 +75,7 @@ Claude follows these on every task in this project.
 9. **Testing is always last.** Every task ends with a check (open it, run it, look at it), and the Road Map always ends with Testing. Say what was checked and how.
 10. **The notes are the memory.** Claude keeps no memory between sessions: lasting decisions go in NOTES.md (or this README), so nothing is worked out twice.
 11. **New version, new stamp.** When code changes, change the version stamp, so browsers and installed apps fetch the new copy.
-12. **NOW.md is the quick read.** One screen: the goal, this project's own rules and the top three Road Map items. Read it first; update its Next up whenever the top of the Road Map changes.
+12. **NOW.md is the quick read.** One screen: the goal, this project's own rules and the top five Road Map items. Read it first; update its Next up whenever the top of the Road Map changes.
 
 ### README template
 Every project follows [README-TEMPLATE.md](README-TEMPLATE.md): Overview (Goals, Rules, Wishlist, Files), Road Map (Pending, Next, Testing last), Completed, References. Tickets made here tell Claude to build a new project's README from it, and to fit an existing project's README to it before starting work.
@@ -89,7 +89,7 @@ Projects that are wanted but are not a priority for this one.
 | --- | --- |
 | `index.html` | the whole page (no build step) |
 | `README-TEMPLATE.md` | the README every project follows |
-| `NOW.md` | this project's quick read: goal, rules, the top three Road Map items |
+| `NOW.md` | this project's quick read: goal, rules, the top five Road Map items |
 | `NOW-TEMPLATE.md` | the shape of a quick read, for any project |
 | `projects.json` | the projects the form knows (Euclid game, Planting Guide, Art Assets, Free Data Library, Muscle Anatomy Trainer, Claude API Optimization, and "New project"): repo, site, quick read (`quick`), longer docs, areas, kinds of content. Edit it to add a project. |
 
@@ -108,6 +108,7 @@ New tasks go here before work starts (Rule 1).
 ## Completed
 
 ### December 2026
+- [x] 8 Dec 2026: NOW.md's Next up holds up to **five** Road Map items, not three (owner). Changed in the ticket text the form writes, `NOW-TEMPLATE.md`, `README-TEMPLATE.md`, this README and NOW.md. Checked: `grep` finds no "top three" left; the ticket text in index.html reads "top five unticked items, never more". Version 2026-12-08.1.
 - [x] 3 Dec 2026: Reports from a game's report-a-problem button. `?bug=<project>&what=&info=&from=` with the screen picture in the hash (`#img=data:…`, the same hand-off as the art library's Edit) fills a "Something is broken" ticket: the project, a summary from the reporter's words, the details as steps, where (lock, room, screen), device, what happens, the picture as an attached file and the page as a link. The reporter then opens it as a GitHub issue in the project's repo. First user: Euclid's 🐞 button (fenw1ck/euclid, game/bugreport.js). Checked on a simulated iPhone 14 with a real report from the game: ticket Ready, picture attached, issue link to fenw1ck/euclid. Version 2026-12-03.1.
 - [x] 3 Dec 2026: The report relay (`relay/worker.js`, README "Report relay") and the form's **Send to the developer** button: files the ticket as a GitHub issue with a "bug" label and its picture, for testers without a GitHub account. Checked: the Worker's logic in Node with GitHub and storage stood in (issue filed with label and picture, picture served, other repos, other pages, empty titles and an 11th report in an hour refused, CORS answered); the button on a simulated iPhone 14 with the relay stood in (sends the repo, title, ticket and picture; shows the issue's link). Set up by the owner on 3 Dec 2026 at https://lively-unit-062b.sarah-haley-christian.workers.dev (answers "Report relay: running."); its address is in `const RELAY`. Version 2026-12-03.3.
 - [x] 2 Dec 2026: **References tab** (`#references`): every outside source the form relies on, what it is used for and its link, the same list as References below (Rule 5). References grew from two sources to ten, each link checked. The page now has a version stamp (`<meta name="version">`, shown on the References tab), changed with every code change (Rule 11). Tabs now also open from a link to a heading inside them (for example `#cant-push` opens *Getting the work back*). Checked: each tab opens from its link and from the address bar, the form returns on *Request Builder*, the table stacks on a phone-width screen, no page errors.
